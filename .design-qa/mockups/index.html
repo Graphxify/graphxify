@@ -5,7 +5,7 @@ window.shoot = async (name, view, w, h, spp) => { const t0 = performance.now(), 
   const e = new GradientEquirectTexture(64); e.topColor.set(d.env.top); e.bottomColor.set(d.env.bottom); e.exponent = 1.4; e.update(); sc.environment = e; sc.background = e; sc.environmentIntensity = sc.backgroundIntensity = d.envI;
   const c = d.c[view], cam = new T.PerspectiveCamera(c.fov, w/h, 1, 900); cam.position.set(...c.p); cam.lookAt(...c.at); cam.updateMatrixWorld(); sc.updateMatrixWorld(true);
   const r = new T.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); r.setPixelRatio(1); r.setSize(w,h); r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = d.exp ?? 1; document.body.replaceChildren(r.domElement);
-  const p = new WebGLPathTracer(r); p.renderDelay = 0; p.minSamples = 1; p.fadeDuration = 0; p.rasterizeScene = false; p.bounces = 5; p.filterGlossyFactor = .6; p.tiles.set(w>1000?4:2,w>1000?4:2); p.textureSize.set(2560,2560); p.setScene(sc, cam); 
+  const p = new WebGLPathTracer(r); p.renderDelay = 0; p.minSamples = 1; p.fadeDuration = 0; p.rasterizeScene = false; p.bounces = 5; p.filterGlossyFactor = .6; p.tiles.set(w>1000?6:2,w>1000?6:2); p.textureSize.set(2560,2560); p.setScene(sc, cam); 
   while (p.samples < spp) { if (r.getContext().isContextLost()) throw new Error("context lost");  p.renderSample(); await new Promise(f => setTimeout(f,0)); }
   const out = r.domElement.toDataURL("image/png");
   // Screen mask, so the denoiser never touches client UI text.

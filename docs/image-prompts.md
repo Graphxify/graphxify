@@ -70,29 +70,29 @@ Better still, and preferred: **a real photo of you at work** in the same light, 
 
 ## 3. Project mockups from the real sites
 
-### Done: 3D sets built around the live sites (already on the site)
+### Done: each live site as an object (already on the site)
 
-Each live client site is captured (desktop 1440 px at 2x, phone 390 px at 3x) and placed on devices inside a path-traced 3D set. The set idea comes from the client's own business; the screens are the untouched captures. Keep every picture to one device and one idea, with empty space around it. Files are in `public/images/projects/`, three per project plus three for the home hero.
+No laptops or phones. Each live client site is captured (desktop 1440 px at 2x, phone 390 px at 3x) and printed, untouched, on an object from the client's own world. One object per picture, empty space around it. Files are in `public/images/projects/`.
 
-| Project | Live site | Set | Files |
+| Project | Live site | Objects | Home hero |
 |---|---|---|---|
-| FlyUp Line | flyupline.com | One aeroplane window; an aeroplane's shadow in the close-up | `flyup-line-{laptop,phone,closeup}.webp`, `hero-center-v2.webp` |
-| Pharmacy On King | pharmacyonking.ca | One white medical cross; the phone forms its upright in the second picture | `pharmacy-on-king-{laptop,phone,closeup}.webp`, `hero-left-v2.webp` |
-| B.O.S.S. Medical Clinic | bossmedclinic.com | One calm blue ring; the three-bar asterisk from their site in the close-up. No loose pills: this is an addiction clinic | `boss-medical-clinic-{laptop,phone,closeup}.webp`, `hero-right-v2.webp` |
-| King Medical Arts Pharmacy | kingmedicalartspharmacy.ca | One giant tablet or capsule; a blister pack in the close-up, after their compliance packaging service | `king-medical-art-pharmacy-{laptop,phone,closeup}.webp` |
+| FlyUp Line | flyupline.com | Aerial `banner`, luggage `tag`, window `shade` | `hero-center-v3` |
+| Pharmacy On King | pharmacyonking.ca | Medicine `bottle`, paper `bag`, `bandage` | `hero-left-v3` |
+| B.O.S.S. Medical Clinic | bossmedclinic.com | Open `door`, welcome `mat`, `lantern`. No loose pills: this is an addiction clinic | `hero-right-v3` |
+| King Medical Arts Pharmacy | kingmedicalartspharmacy.ca | Fold-out `leaflet`, medicine `box`, small `house` | |
 
-`laptop` leads the stage, the card and the case study, so keep the laptop inside its centre: it is cropped to 4:3, 16:11 and 16:9.
+These are illustrations of the websites, not packaging or signage Graphxify made, so the image descriptions always say it is the website. The first object leads the stage, the card and the case study: keep it inside the centre, because it is cropped to 4:3, 16:11 and 16:9.
 
-Rebuild when a client site changes (Mac with Google Chrome; about 30 minutes on an M2 Pro):
+Rebuild when a client site changes (Mac with Google Chrome; about 20 minutes on an M2 Pro):
 
 ```bash
 (cd .design-qa/mockups && npm i)
 node .design-qa/mockups/capture.mjs /tmp/shots
-node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.875 130 flyup-line-laptop   # and the other *-laptop
-node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.75 130 flyup-line-phone flyup-line-closeup
-node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.8 130 flyup-line-laptop:4x3 # hero-center
-node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.6 130 pharmacy-on-king-phone:3x4 boss-medical-clinic-phone:3x4 # hero-left, hero-right
-python3 .design-qa/mockups/finish.py /tmp/raw /tmp/webp flyup-line-laptop            # denoise, WebP; needs opencv-python and pillow
+node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.875 110 flyup-line-banner     # and the other lead objects
+node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.75 110 flyup-line-tag flyup-line-shade
+node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.8 110 flyup-line-banner:4x3   # hero-center
+node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.6 110 boss-medical-clinic-door:3x4 # hero-right; hero-left is cropped from the 0.875 bottle
+python3 .design-qa/mockups/finish.py /tmp/raw /tmp/webp flyup-line-banner              # denoise, WebP; needs opencv-python and pillow
 ```
 
 ### Optional upgrade: photoreal scenes with Codex
