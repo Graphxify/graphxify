@@ -129,13 +129,13 @@ export function MarketingFooter(): JSX.Element {
               <h2 className="mb-5 text-[0.875rem] font-bold text-white/50">Contact</h2>
               <ul className="space-y-3 text-[0.9375rem] font-semibold text-white/80">
                 <li>
-                  <a href={`mailto:${companyContact.email}`} className="inline-flex items-center gap-2.5 transition-colors hover:text-white">
+                  <a href={`mailto:${companyContact.email}`} className="relative after:absolute after:inset-x-0 after:-inset-y-1.5 inline-flex items-center gap-2.5 transition-colors hover:text-white">
                     <Mail className="h-4 w-4 text-accentA" aria-hidden="true" />
                     <span>{companyContact.email}</span>
                   </a>
                 </li>
                 <li>
-                  <a href={`tel:${companyContact.phoneHref}`} className="inline-flex items-center gap-2.5 transition-colors hover:text-white">
+                  <a href={`tel:${companyContact.phoneHref}`} className="relative after:absolute after:inset-x-0 after:-inset-y-1.5 inline-flex items-center gap-2.5 transition-colors hover:text-white">
                     <Phone className="h-4 w-4 text-accentA" aria-hidden="true" />
                     <span>{companyContact.phoneDisplay}</span>
                   </a>

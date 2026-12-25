@@ -7,9 +7,11 @@ import path from "node:path";
 
 const [cap, out, only] = process.argv.slice(2);
 const root = path.resolve(".");
-const f = (p) => `file://${path.isAbsolute(p) ? p : path.join(cap, p)}`;
+// Screens come from .design-qa/mockups/capture.mjs, which names them <slug>-d0.png (desktop) and <slug>-m0.png (phone).
+const screens = { "-desktop.png": "-d0.png", "-mobile.png": "-m0.png", "-mobile-1.png": "-m1.png", "-mobile-2.png": "-m3.png" };
+const f = (p) => `file://${path.isAbsolute(p) ? p : path.join(cap, p.replace(/-(desktop|mobile(-[12])?)\.png$/, (m) => screens[m]))}`;
 const logo = (n) => `file://${root}/public/images/marquee/marquee-logo-0${n}-dark.svg`;
-const lightLogo = (n) => `file://${root}/public/images/marquee/marquee-logo-0${n}-light.svg`;
+const flyup = `file://${root}/docs/mockup-references/flyup-line/logo.svg`;
 const gx = `file://${root}/public/images/branding/graphxify-logo-dark.svg`;
 const sites = ["flyup-line", "pharmacy-on-king", "boss-medical-clinic", "king-medical-art-pharmacy"];
 
@@ -28,47 +30,6 @@ img{display:block}
 `;
 
 const scenes = {
-  // ── Home hero fan: three brand-stage compositions of live client sites ──
-  "hero-center": (() => {
-    const shot = f("flyup-line-desktop.png");
-    // Crop from the 1000px-wide measuring grid of the 1440px capture.
-    const crop = (x1, y1, x2, y2, s, r) => `<div style="width:${(x2 - x1) * s}px;height:${(y2 - y1) * s}px;border-radius:${r}px;overflow:hidden"><img src="${shot}" style="width:${1000 * s}px;max-width:none;margin:${-y1 * s}px 0 0 ${-x1 * s}px"></div>`;
-    return {
-      w: 2400, h: 1800,
-      html: `<div class="cv" style="width:2400px;height:1800px;background:radial-gradient(1500px 1100px at 35% 30%,#ff8a3d,#F26B1D 45%,#b8470b)">
-        <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.09) 2px,transparent 2px);background-size:120px 120px;mask-image:radial-gradient(circle at 50% 45%,#000 30%,transparent 75%)"></div>
-        <div style="position:absolute;left:-200px;bottom:-500px;width:1400px;height:1000px;border-radius:50%;background:rgba(10,45,49,.45);filter:blur(160px)"></div>
-        <div style="position:absolute;left:180px;top:300px;width:1640px;perspective:3200px">
-          <div style="transform:rotateY(14deg) rotateX(6deg);transform-origin:left center">
-            <div style="background:#0d0d0f;border-radius:44px;padding:26px;box-shadow:0 80px 140px -40px rgba(60,20,0,.7)"><img src="${shot}" style="width:100%;border-radius:12px"></div>
-            <div style="margin:0 -7%;height:56px;border-radius:0 0 36px 36px;background:linear-gradient(#e4e4e8,#9b9ba3);box-shadow:0 40px 60px -20px rgba(60,20,0,.6)"></div>
-          </div>
-        </div>
-        <div class="phone" style="position:absolute;right:170px;top:520px;width:460px;transform:rotate(7deg)"><div class="s" style="aspect-ratio:390/844"><img src="${f("flyup-line-mobile.png")}" style="width:100%"></div></div>
-        <div style="position:absolute;left:150px;top:140px;transform:rotate(-5deg);filter:drop-shadow(0 30px 40px rgba(60,20,0,.45))">${crop(90, 386, 292, 432, 3.2, 74)}</div>
-        <div style="position:absolute;right:190px;top:150px;padding:34px 46px;border-radius:40px;background:rgba(10,45,49,.55);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 30px 60px -20px rgba(0,0,0,.4);transform:rotate(4deg)"><img src="${lightLogo(1)}" style="height:96px"></div>
-        <div style="position:absolute;left:170px;bottom:120px;display:flex;align-items:center;gap:20px;padding:24px 40px 24px 30px;border-radius:999px;background:#fff;font:800 46px/1 'Plus Jakarta Sans',sans-serif;color:#0a0a0a;box-shadow:0 30px 60px -20px rgba(60,20,0,.5)"><span style="width:30px;height:30px;border-radius:50%;background:#34D36A;box-shadow:0 0 0 10px rgba(52,211,106,.25)"></span>Live · flyupline.com</div>
-      </div>`
-    };
-  })(),
-  "hero-left": {
-    w: 1500, h: 2000,
-    html: `<div class="cv" style="width:1500px;height:2000px;background:radial-gradient(1100px 1200px at 30% 20%,#c4242c,#8E1016 50%,#4a0509)">
-      <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 3px,transparent 3px);background-size:60px 60px;mask-image:linear-gradient(#000,transparent 70%)"></div>
-      <div class="phone" style="position:absolute;left:120px;top:560px;width:560px;transform:rotate(-9deg)"><div class="s" style="aspect-ratio:390/844"><img src="${f("pharmacy-on-king-mobile-2.png")}" style="width:100%"></div></div>
-      <div class="phone" style="position:absolute;right:110px;top:430px;width:620px;transform:rotate(6deg)"><div class="s" style="aspect-ratio:390/844"><img src="${f("pharmacy-on-king-mobile.png")}" style="width:100%"></div></div>
-      <div style="position:absolute;left:50%;top:140px;transform:translateX(-50%) rotate(-3deg);padding:44px 60px;border-radius:44px;background:rgba(255,255,255,.14);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 30px 60px -20px rgba(0,0,0,.45)"><img src="${lightLogo(5)}" style="height:150px"></div>
-    </div>`
-  },
-  "hero-right": {
-    w: 1500, h: 2000,
-    html: `<div class="cv" style="width:1500px;height:2000px;background:#06121F">
-      <div style="position:absolute;left:50%;top:48%;width:1300px;height:1300px;margin:-650px 0 0 -650px;border-radius:50%;background:radial-gradient(circle,rgba(0,163,255,.55),rgba(0,82,204,.25) 45%,transparent 70%)"></div>
-      ${[900, 1180, 1460].map((s) => `<div style="position:absolute;left:50%;top:48%;width:${s}px;height:${s}px;margin:-${s / 2}px 0 0 -${s / 2}px;border-radius:50%;border:2px solid rgba(120,200,255,.18)"></div>`).join("")}
-      <div class="phone" style="position:absolute;left:50%;top:470px;width:700px;margin-left:-350px;transform:rotate(-6deg)"><div class="s" style="aspect-ratio:390/844"><img src="${f("boss-medical-clinic-mobile.png")}" style="width:100%"></div></div>
-      <div style="position:absolute;left:50%;top:150px;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;display:flex;align-items:center;gap:22px;padding:34px 52px 34px 40px;border-radius:999px;background:#0b2240;box-shadow:inset 0 0 0 2px rgba(120,200,255,.35),0 30px 60px -20px rgba(0,0,0,.6);font:800 60px/1 'Plus Jakarta Sans',sans-serif;color:#fff;letter-spacing:-.02em"><span style="width:28px;height:28px;border-radius:50%;background:#00A3FF;box-shadow:0 0 0 10px rgba(0,163,255,.25)"></span>B.O.S.S. Medical Clinic</div>
-    </div>`
-  },
   // ── Home hero: isometric wall of real work ──
   "hero-wall": {
     w: 2400, h: 1350,
@@ -92,8 +53,8 @@ const scenes = {
     w: 2400, h: 1500,
     html: `<div class="cv" style="width:2400px;height:1500px;background:#ececec;display:flex;align-items:center;justify-content:center">
       <div style="transform:rotate(-4deg);display:grid;grid-template-columns:repeat(4,400px);grid-auto-rows:260px;gap:28px">
-        ${[1, 2, 3, 4].map((n, i) => `<div class="shadow" style="background:#fff;border-radius:30px;display:flex;align-items:center;justify-content:center;padding:56px"><img src="${logo(n)}" style="max-width:100%;max-height:${i === 1 ? 150 : 110}px"></div>`).join("")}
-        ${[["FlyUp Line", "#F26B1D"], ["Pharmacy On King", "#8E1016"], ["King Medical Arts", "#0C1B33"], ["B.O.S.S.", "#06121F"]]
+        ${[1, 2, 3, 4].map((n, i) => `<div class="shadow" style="background:#fff;border-radius:30px;display:flex;align-items:center;justify-content:center;padding:56px"><img src="${n === 1 ? flyup : logo(n)}" style="max-width:100%;max-height:${i === 1 ? 150 : 110}px"></div>`).join("")}
+        ${[["FlyUp Line", "#FF6200"], ["Pharmacy On King", "#8E1016"], ["King Medical Arts", "#0C1B33"], ["B.O.S.S.", "#06121F"]]
           .map(([name, hex]) => `<div class="shadow" style="border-radius:30px;background:${hex};color:#fff;padding:34px;display:flex;flex-direction:column;justify-content:space-between">
             <span style="font:700 26px/1 'Plus Jakarta Sans',sans-serif;opacity:.85">${name}</span><span style="font:800 54px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em">${hex}</span></div>`).join("")}
         ${[5, 6].map((n) => `<div class="shadow" style="background:#fff;border-radius:30px;display:flex;align-items:center;justify-content:center;padding:56px"><img src="${logo(n)}" style="max-width:100%;max-height:110px"></div>`).join("")}
@@ -105,13 +66,13 @@ const scenes = {
   },
 
   // ── Web Design: design-tool canvas of the real FlyUp Line page. Fonts and colours are
-  // FlyUp's own (Google Fonts link on flyupline.com; colours sampled from the capture). ──
+  // FlyUp's own (computed styles on flyupline.com). ──
   "service-web-design": (() => {
     const shot = f("flyup-line-desktop.png");
     // Coordinates are measured on a 1000px-wide copy of the 1440px capture.
     const crop = (x1, y1, x2, y2, s, r) => `<div style="width:${(x2 - x1) * s}px;height:${(y2 - y1) * s}px;border-radius:${r}px;overflow:hidden;flex:none"><img src="${shot}" style="width:${1000 * s}px;max-width:none;margin:${-y1 * s}px 0 0 ${-x1 * s}px"></div>`;
     const k = 1.44;
-    const sel = { l: 84 * k, t: 160 * k, w: 380 * k, h: 120 * k };
+    const sel = { l: 62 * k, t: 196 * k, w: 288 * k, h: 124 * k };
     const handles = [[0, 0], [50, 0], [100, 0], [0, 50], [100, 50], [0, 100], [50, 100], [100, 100]].map(([x, y]) => `<i style="position:absolute;left:${x}%;top:${y}%;width:18px;height:18px;margin:-9px 0 0 -9px;background:#fff;border:3px solid #00A3FF"></i>`).join("");
     const label = (t, extra = "") => `<p style="font:600 22px/1 'Plus Jakarta Sans',sans-serif;color:#8d8d96;margin-bottom:14px;${extra}">${t}</p>`;
     const mobile = (img, left) => `<div style="position:absolute;left:${left}px;top:186px">${label("Mobile · 390")}<div class="shadow" style="width:300px;aspect-ratio:390/844;border-radius:10px;overflow:hidden;background:#fff"><img src="${f(img)}" style="width:100%"></div></div>`;
@@ -119,7 +80,7 @@ const scenes = {
     const type = (fam, css, role) => `<div style="display:flex;align-items:center;gap:22px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)"><span style="width:84px;font:${css};color:#fff;line-height:1">Aa</span><span style="font:700 26px/1 'Plus Jakarta Sans',sans-serif;color:#fff">${fam}</span><span style="margin-left:auto;font:600 20px/1 'Plus Jakarta Sans',sans-serif;color:#8d8d96">${role}</span></div>`;
     return {
       w: 2400, h: 1500,
-      html: `<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Rubik:wght@800&family=Satisfy&display=swap" rel="stylesheet">
+      html: `<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
       <div class="cv" style="width:2400px;height:1500px;background:#141416">
         <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 2px,transparent 2px);background-size:40px 40px"></div>
         <div style="position:absolute;left:-300px;bottom:-400px;width:1100px;height:1100px;border-radius:50%;background:rgba(0,82,204,.35);filter:blur(180px)"></div>
@@ -130,7 +91,7 @@ const scenes = {
           ${label("Desktop · 1440")}
           <div class="shadow" style="position:relative;width:1440px;height:900px;border-radius:10px;overflow:hidden"><img src="${shot}" style="width:100%">
             <div style="position:absolute;left:${sel.l}px;top:${sel.t}px;width:${sel.w}px;height:${sel.h}px;border:3px solid #00A3FF">${handles}
-              <span style="position:absolute;right:-3px;top:-46px;background:#00A3FF;color:#fff;border-radius:8px;padding:8px 12px;font:700 20px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap">Hero headline · Rubik</span>
+              <span style="position:absolute;right:-3px;top:-46px;background:#00A3FF;color:#fff;border-radius:8px;padding:8px 12px;font:700 20px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap">Hero headline · Jost</span>
             </div>
             <div style="position:absolute;left:${sel.l + sel.w - 30}px;top:${sel.t + sel.h + 26}px;display:flex;align-items:flex-start">
               <svg width="44" height="52" viewBox="0 0 22 26"><path d="M2 2l17 11-7.5 1.6L8 23z" fill="#0052CC" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -142,14 +103,14 @@ const scenes = {
         <div class="shadow" style="position:absolute;left:1640px;top:900px;width:640px;padding:28px 34px;border-radius:28px;background:#232327;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -30px rgba(0,0,0,.6)">
           <p style="font:800 28px/1 'Plus Jakarta Sans',sans-serif;color:#fff">Styles <span style="color:#8d8d96;font-weight:600">· FlyUp Line</span></p>
           ${label("Colour", "margin-top:22px")}
-          <div style="display:flex;justify-content:space-between">${["#FF6100", "#FFB45C", "#0A2D31", "#F6F6F7"].map(sw).join("")}</div>
+          <div style="display:flex;justify-content:space-between">${["#FF6200", "#0F1720", "#3D4654", "#F6F7F9"].map(sw).join("")}</div>
           ${label("Type", "margin-top:22px")}
-          ${type("Rubik", "800 46px 'Rubik',sans-serif", "Headings")}${type("Jost", "500 44px 'Jost',sans-serif", "Body")}${type("Satisfy", "400 44px 'Satisfy',cursive", "Accent")}
+          ${type("Jost Medium", "500 46px 'Jost',sans-serif", "Headings")}${type("Jost Regular", "400 44px 'Jost',sans-serif", "Body")}
         </div>
         <div style="position:absolute;left:120px;top:1150px">
           ${label("Components")}
           <div style="display:flex;align-items:center;gap:26px;padding:26px 30px;border-radius:24px;background:#232327;box-shadow:0 0 0 1px rgba(255,255,255,.08)">
-            ${crop(90, 386, 292, 432, 1.7, 39)}${crop(303, 386, 450, 432, 1.7, 39)}${crop(91, 8, 192, 42, 1.7, 10)}
+            ${crop(757, 575, 915, 613, 1.9, 36)}${crop(766, 17, 923, 50, 1.9, 32)}<span style="background:#fff;border-radius:14px;padding:14px 22px"><img src="${flyup}" style="height:52px"></span>
             <span style="margin-left:14px;border:3px dashed #00A3FF;color:#00A3FF;border-radius:12px;padding:12px 18px;font:700 22px/1 'Plus Jakarta Sans',sans-serif">Reused on every page</span>
           </div>
         </div>

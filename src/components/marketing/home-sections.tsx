@@ -135,11 +135,11 @@ const comparison = {
   graphxify: ["Structured brand systems", "Scalable website architecture", "Clean CMS structure", "Fast, modern performance", "Built for long-term growth"]
 } as const;
 
-// Hero composition: brand-stage scenes of live client sites (.design-qa/scenes.mjs), centre one largest.
+// Hero composition: 3D sets of live client sites (.design-qa/mockups), centre one largest.
 const heroArt = [
-  { src: "/images/scenes/hero-left.webp", place: "left", alt: "The Pharmacy On King website on two phones" },
-  { src: "/images/scenes/hero-center.webp", place: "center", alt: "The FlyUp Line website on a laptop and phone, live at flyupline.com" },
-  { src: "/images/scenes/hero-right.webp", place: "right", alt: "The B.O.S.S. Medical Clinic website on a phone" }
+  { src: "/images/projects/hero-left.webp", place: "left", alt: "The Pharmacy On King website on two phones in front of a glowing pharmacy cross" },
+  { src: "/images/projects/hero-center.webp", place: "center", alt: "The FlyUp Line website on a laptop and phone in front of aeroplane windows" },
+  { src: "/images/projects/hero-right.webp", place: "right", alt: "The B.O.S.S. Medical Clinic website on a phone in front of a glowing blue ring" }
 ] as const;
 
 export function HomeSections({
@@ -371,13 +371,13 @@ export function HomeSections({
         </Reveal>
         <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-12 md:gap-6">
           {services.map((service, index) => {
-            const src = `/images/scenes/service-${service.key}.webp`;
+            const scene = serviceScenes[service.key as ServiceKey];
             const wide = index === 0 || index === 3;
             return (
               <Reveal key={service.key} delay={(index % 2) * 80} className={wide ? "md:col-span-7" : "md:col-span-5"}>
                 <Link href={`/services/${service.key}`} className="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white p-3 transition-shadow duration-300 hover:shadow-lift">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-bg">
-                    <Image src={src} alt={serviceScenes[service.key as ServiceKey].alt} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+                    <Image src={scene.src} alt={scene.alt} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
                   </div>
                   <div className="flex flex-1 flex-col px-4 pb-4 pt-6 md:px-5">
                     <h3 className="t-h3 text-fg">{service.title}</h3>
