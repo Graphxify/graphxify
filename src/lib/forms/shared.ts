@@ -10,7 +10,7 @@ export type FormResponse<T = unknown> = {
 };
 
 export function fieldErrorsFromZod(error: z.ZodError): FormFieldErrors {
-  const flattened = error.flatten().fieldErrors;
+  const flattened: Record<string, string[] | undefined> = error.flatten().fieldErrors;
 
   return Object.fromEntries(
     Object.entries(flattened)
