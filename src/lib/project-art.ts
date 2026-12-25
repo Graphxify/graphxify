@@ -19,17 +19,17 @@ export type ProjectArt = {
   /** One-line art-direction note, used as the stage caption for screen readers. */
   style: string;
   /**
-   * Device mockups composed from screenshots of the client's LIVE site
-   * (.design-qa/capture-live.mjs + mockups.mjs): [laptop + phone, three phones].
+   * 3D-rendered sets showing screenshots of the client's LIVE site
+   * (.design-qa/mockups): [laptop + phone, three phones, close-up].
    */
-  mockups?: [string, string];
+  mockups?: [string, string, string];
 };
 
-const mockups = (slug: string): [string, string] => [`/images/mockups/${slug}-devices.webp`, `/images/mockups/${slug}-phones.webp`];
+const mockups = (slug: string): [string, string, string] => [`/images/projects/${slug}-devices.webp`, `/images/projects/${slug}-phones.webp`, `/images/projects/${slug}-detail.webp`];
 
 const ART: Record<string, ProjectArt> = {
   maven: { stage: "#161616", tone: "light", hero: 2, supports: [1, 4], style: "Editorial monochrome brand identity" },
-  "flyup-line": { stage: "#F26B1D", tone: "dark", hero: 6, supports: [3, 4], style: "Travel brand with website and app touchpoints", mockups: mockups("flyup-line") },
+  "flyup-line": { stage: "#FF6200", tone: "dark", hero: 6, supports: [3, 4], style: "Travel brand with website and app touchpoints", mockups: mockups("flyup-line") },
   "pharmacy-on-king": { stage: "#8E1016", tone: "light", hero: 5, supports: [6, 3], style: "Community pharmacy website and print identity", mockups: mockups("pharmacy-on-king") },
   "boss-medical-clinic": { stage: "#06121F", tone: "light", hero: 1, supports: [4, 2], style: "Clinic website and signage with a calm blue glow", mockups: mockups("boss-medical-clinic") },
   "king-medical-art-pharmacy": { stage: "#0C1B33", tone: "light", hero: 0, supports: [1, 5], style: "Pharmacy website across desktop and mobile", mockups: mockups("king-medical-art-pharmacy") },
@@ -42,6 +42,19 @@ const ART: Record<string, ProjectArt> = {
  * unknown images fall back to a generic description so nothing is ever left unlabelled.
  */
 const RENDER_ALTS: Record<string, string> = {
+  // Live-site mockups (.design-qa/mockups)
+  "flyup-line-devices": "The FlyUp Line website on a laptop and phone in front of aeroplane windows, with a toy plane flying past",
+  "flyup-line-phones": "The FlyUp Line website on three phones, each floating in an aeroplane window",
+  "flyup-line-detail": "The FlyUp Line website's flight options on a phone lying on an orange runway as a toy plane takes off",
+  "pharmacy-on-king-devices": "The Pharmacy On King website on a laptop and phone, standing on a red and white medical cross",
+  "pharmacy-on-king-phones": "The Pharmacy On King website on three phones in front of a glowing pharmacy cross",
+  "pharmacy-on-king-detail": "The Pharmacy On King website's prescriptions section on a phone lying on a white medical cross beside capsules",
+  "boss-medical-clinic-devices": "The B.O.S.S. Medical Clinic website on a laptop and phone in front of a glowing blue ring",
+  "boss-medical-clinic-phones": "The B.O.S.S. Medical Clinic website on three phones in front of a glowing blue ring",
+  "boss-medical-clinic-detail": "The B.O.S.S. Medical Clinic website's about section on a phone lying on the clinic's asterisk shape",
+  "king-medical-art-pharmacy-devices": "The King Medical Arts Pharmacy website on a tablet and phone, packed into a navy blister tray with pills and capsules",
+  "king-medical-art-pharmacy-phones": "The King Medical Arts Pharmacy website on three phones packed into a navy blister tray",
+  "king-medical-art-pharmacy-detail": "The King Medical Arts Pharmacy website's compliance packaging section on a phone set in a blister tray",
   // Maven
   "1774297079680-7go9su7efzm": "Black Maven business cards with a layered wordmark",
   "1773703889310-r8hw03ykx2": "Black and white Maven clothing tags",
@@ -104,14 +117,12 @@ export function imageKey(src: string): string {
 }
 
 /**
- * Alt text for a project image. Order: CMS alt text for this URL, live-site mockups,
- * curated descriptions above, then a generic fallback.
+ * Alt text for a project image. Order: CMS alt text for this URL, curated descriptions
+ * above, then a generic fallback.
  */
 export function renderAlt(title: string, src: string, cmsAlts?: Record<string, string> | null): string {
   const fromCms = cmsAlts?.[imageKey(src)]?.trim();
   if (fromCms) return fromCms;
-  if (src.includes("-devices.webp")) return `The ${title} website on a laptop and phone`;
-  if (src.includes("-phones.webp")) return `The ${title} website on three phones`;
   const file = imageKey(src).split("/").pop()?.replace(/\.[a-z0-9]+$/i, "") ?? "";
   return RENDER_ALTS[file] ?? `${title} ${UNDESCRIBED_ALT_SUFFIX}`;
 }
@@ -126,10 +137,8 @@ export function getProjectArt(slug: string): ProjectArt {
 export function resolveProjectRenders(slug: string, images: string[]): { art: ProjectArt; hero: string; supports: string[] } {
   const art = getProjectArt(slug);
   const pick = (index: number) => images[index] ?? images[0];
-  // Live-site mockups lead when they exist; the strongest real brand render supports them.
-  if (art.mockups) {
-    return { art, hero: art.mockups[0], supports: [art.mockups[1], pick(art.supports[0])].filter(Boolean) };
-  }
+  // Live-site mockups lead when they exist.
+  if (art.mockups) return { art, hero: art.mockups[0], supports: art.mockups.slice(1) };
   const supports = art.supports.map(pick).filter((src, i, all) => src && src !== pick(art.hero) && all.indexOf(src) === i);
   return { art, hero: pick(art.hero), supports };
 }

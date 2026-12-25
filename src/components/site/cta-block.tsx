@@ -42,7 +42,7 @@ export function CtaBlock({
               </a>
             </Button>
           </div>
-          <a href={`mailto:${companyContact.email}`} className="mt-5 inline-flex items-center gap-2 text-[0.9375rem] text-white/64 hover:text-white">
+          <a href={`mailto:${companyContact.email}`} className="relative mt-5 inline-flex items-center gap-2 text-[0.9375rem] text-white/64 after:absolute after:inset-x-0 after:-inset-y-3 hover:text-white">
             <Mail className="h-4 w-4" aria-hidden="true" />
             {companyContact.email}
           </a>

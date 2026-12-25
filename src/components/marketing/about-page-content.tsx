@@ -128,7 +128,7 @@ export function AboutPageContent({
         aside={
           <div className="relative aspect-square overflow-hidden rounded-[2rem] bg-charcoal ring-8 ring-white md:aspect-[16/10] lg:aspect-[4/5]">
             <Image
-              src="/images/scenes/about-moodboard.webp"
+              src="/images/scenes/about-moodboard-v2.webp"
               alt="A moodboard of websites Graphxify designed and built, on laptops and phones, with the Graphxify logo"
               fill
               priority

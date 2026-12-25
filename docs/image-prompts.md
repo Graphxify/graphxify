@@ -12,20 +12,19 @@ All files go in `public/images/v4/`. Export WebP at quality 82 (or PNG for trans
 
 ## 0. Section scenes (built from real material, already on the site)
 
-Every section visual is composed from real screenshots of the live client sites, real client logos and brand colours, and this site's own code and pages. Nothing is invented. Files are in `public/images/scenes/`:
+Every section visual is composed from real screenshots of the live client sites, real client logos and brand colours, and this site's own code and pages. Nothing is invented. Files are in `public/images/scenes/`. The home hero uses the 3D sets in section 3.
 
 | File | Where it shows | What it is |
 |---|---|---|
-| `hero-center.webp`, `hero-left.webp`, `hero-right.webp` | Home hero fan (centre, left, right) | Brand-stage scenes: FlyUp Line on a 3D laptop and phone with its real CTA and logo (orange), Pharmacy On King on two phones (red), B.O.S.S. Medical Clinic on one phone (navy, blue glow) |
 | `hero-wall.webp` | Not in use | Isometric wall of the four live client sites, desktop and mobile |
-| `service-brand-systems.webp` | Home services bento, Services, Brand Systems | Client logo grid with their real brand colours and the Graphxify type and accents |
-| `service-web-design.webp` | Same, Web Design | Design-tool canvas: FlyUp Line desktop and mobile artboards, its real colours (sampled from the live site) and fonts (Rubik, Jost, Satisfy, from its Google Fonts link), and components cropped from its real buttons and logo |
+| `service-brand-systems-v2.webp` | Home services bento, Services, Brand Systems | Client logo grid with their real brand colours and the Graphxify type and accents |
+| `service-web-design-v2.webp` | Same, Web Design | Design-tool canvas: FlyUp Line desktop and mobile artboards, its real colours and font (Jost, computed styles on the live site), and components cropped from its real buttons and logo |
 | `service-web-development.webp` | Same, Web Development | B.O.S.S. live site with real code from this repo and the real build output |
 | `service-cms-architecture.webp` | Same, CMS Architecture | The real works-editor fields (`content-form.tsx`) filled with Maven's published values, each wired to where it renders on the live case study |
-| `about-moodboard.webp` | About hero | Moodboard of the live client sites with the Graphxify wordmark |
+| `about-moodboard-v2.webp` | About hero | Moodboard of the live client sites with the Graphxify wordmark |
 | `process-discover.webp` … `process-ship.webp` | Process, one per stage | Sitemap, wireframe, final design, live site on phones (Pharmacy On King) |
 
-Rebuild after the client sites change: capture with the scripts in section 3, then `node .design-qa/scenes.mjs <captureDir> <outDir>` and convert each PNG to WebP (quality 82) into `public/images/scenes/`.
+Rebuild after the client sites change: capture with the scripts in section 3, then `node .design-qa/scenes.mjs <captureDir> <outDir>` and convert each PNG to WebP (quality 82) into `public/images/scenes/`. Give a changed image a new file name: browsers and the image CDN keep the old file for days.
 
 ### Optional Codex upgrades of the scenes
 
@@ -71,18 +70,30 @@ Better still, and preferred: **a real photo of you at work** in the same light, 
 
 ## 3. Project mockups from the real sites
 
-### Done: device mockups built from the live sites (already on the site)
+### Done: 3D sets built around the live sites (already on the site)
 
-I captured the four live client sites (desktop 1440 px and mobile 390 px, at 2x) and composed device mockups from those real screenshots on each project's brand stage. They are in use on the home hero, the work index, project cards and the case studies:
+Each live client site is captured (desktop 1440 px at 2x, phone 390 px at 3x) and placed on devices inside a path-traced 3D set. The set idea comes from the client's own business; the screens are the untouched captures. Files are in `public/images/projects/`, three per project plus three for the home hero.
 
-| Project | Live site | Files in `public/images/mockups/` |
-|---|---|---|
-| FlyUp Line | flyupline.com | `flyup-line-devices.webp`, `flyup-line-phones.webp` |
-| B.O.S.S. Medical Clinic | bossmedclinic.com | `boss-medical-clinic-devices.webp`, `boss-medical-clinic-phones.webp` |
-| Pharmacy On King | pharmacyonking.ca | `pharmacy-on-king-devices.webp`, `pharmacy-on-king-phones.webp` |
-| King Medical Arts Pharmacy | kingmedicalartspharmacy.ca | `king-medical-art-pharmacy-devices.webp`, `king-medical-art-pharmacy-phones.webp` |
+| Project | Live site | Set | Files |
+|---|---|---|---|
+| FlyUp Line | flyupline.com | Aeroplane cabin wall with windows, flight path and a toy plane | `flyup-line-{devices,phones,detail}.webp`, `hero-center.webp` |
+| Pharmacy On King | pharmacyonking.ca | The medical cross, as a plinth and as a lit sign | `pharmacy-on-king-{devices,phones,detail}.webp`, `hero-left.webp` |
+| B.O.S.S. Medical Clinic | bossmedclinic.com | The three-bar asterisk from their site and a calm blue ring. No loose pills: this is an addiction clinic | `boss-medical-clinic-{devices,phones,detail}.webp`, `hero-right.webp` |
+| King Medical Arts Pharmacy | kingmedicalartspharmacy.ca | A blister tray, after their compliance packaging service | `king-medical-art-pharmacy-{devices,phones,detail}.webp` |
 
-Rebuild them any time the sites change: `node .design-qa/capture-live.mjs <dir>`, `node .design-qa/capture-scroll.mjs <dir>`, `node .design-qa/capture-kma.mjs <dir>`, then `node .design-qa/mockups.mjs <dir> <out>` and convert to WebP.
+`devices` leads the stage, the card and the case study, so keep the devices inside its centre: it is cropped to 4:3, 16:11 and 16:9.
+
+Rebuild when a client site changes (Mac with Google Chrome; about 30 minutes on an M2 Pro):
+
+```bash
+(cd .design-qa/mockups && npm i)
+node .design-qa/mockups/capture.mjs /tmp/shots
+node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.875 150 flyup-line-devices   # and the other *-devices
+node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.75 150 flyup-line-phones flyup-line-detail
+node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.8 150 flyup-line-devices:4x3 # hero-center
+node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.6 160 hero-left:3x4 hero-right:3x4
+python3 .design-qa/mockups/finish.py /tmp/raw /tmp/webp flyup-line-devices            # denoise, WebP; needs opencv-python and pillow
+```
 
 ### Optional upgrade: photoreal scenes with Codex
 
@@ -96,7 +107,7 @@ Global negatives:
 
 #### 3a. FlyUp Line, travel lounge (`flyup-photoreal.webp`, 3:2, 2400 × 1600)
 References: `docs/mockup-references/flyup-line/desktop.jpg` (laptop), `mobile.jpg` (phone).
-> A silver laptop open at three-quarter angle on a light oak table in a bright, modern airport lounge, with a black smartphone resting upright against a matte orange ceramic cup beside it. Through the floor-to-ceiling window behind, a softly out-of-focus runway at golden hour. Warm natural window light from the left, soft long shadows, subtle orange accents in the scene (#F26B1D) echoing the brand. Laptop shows desktop.jpg, phone shows mobile.jpg. Camera slightly above table height, laptop in the left two-thirds, phone in the right third.
+> A silver laptop open at three-quarter angle on a light oak table in a bright, modern airport lounge, with a black smartphone resting upright against a matte orange ceramic cup beside it. Through the floor-to-ceiling window behind, a softly out-of-focus runway at golden hour. Warm natural window light from the left, soft long shadows, subtle orange accents in the scene (#FF6200) echoing the brand. Laptop shows desktop.jpg, phone shows mobile.jpg. Camera slightly above table height, laptop in the left two-thirds, phone in the right third.
 
 #### 3b. B.O.S.S. Medical Clinic, calm clinic reception (`boss-photoreal.webp`, 3:2, 2400 × 1600)
 References: `docs/mockup-references/boss-medical-clinic/desktop.jpg`, `mobile-1.jpg`.

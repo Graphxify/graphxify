@@ -39,7 +39,7 @@ for (const path of routes) {
         if (/\.(png|jpe?g|webp|gif|svg|avif)\b|\d{6,}|^[\w]+[-_][\w-]+$/i.test(alt)) out.filenameAlt.push(`${alt} (${src})`);
         if (/\bgallery image \d+|\bproject image$|project by graphxify$|\bimage \d+$/i.test(alt)) out.genericAlt.push(`${alt} (${src})`);
         // Alt must describe the image actually shown: a live-site device mockup is a website, not a logo or sign.
-        if (/-(devices|phones)\.webp/.test(src) && !/\bwebsite\b/i.test(alt)) out.mismatchAlt.push(`${alt} (${src})`);
+        if (/-(devices|phones|detail)\.webp/.test(src) && !/\bwebsite\b/i.test(alt)) out.mismatchAlt.push(`${alt} (${src})`);
         if (/^(an? )?(image|picture|photo|graphic) of\b/i.test(alt)) out.imageOf.push(alt);
         if (altBySrc.has(alt) && altBySrc.get(alt) !== src) out.dupAlt.push(alt); else altBySrc.set(alt, src);
       }

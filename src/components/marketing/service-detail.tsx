@@ -130,13 +130,13 @@ export function serviceFacts(service: ServiceInfo): { label: string; value: stri
  */
 export const serviceScenes: Record<ServiceKey, { src: string; alt: string; pictured: string; slug: string }> = {
   "brand-systems": {
-    src: "/images/scenes/service-brand-systems.webp",
+    src: "/images/scenes/service-brand-systems-v2.webp",
     alt: "Brand board of real Graphxify client logos and their brand colours",
     pictured: "Client logos and brand colours",
     slug: "maven"
   },
   "web-design": {
-    src: "/images/scenes/service-web-design.webp",
+    src: "/images/scenes/service-web-design-v2.webp",
     alt: "The FlyUp Line homepage on a design canvas with its desktop and mobile artboards, colour and type styles, and reusable components",
     pictured: "FlyUp Line, design canvas",
     slug: "flyup-line"

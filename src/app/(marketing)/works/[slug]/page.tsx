@@ -687,7 +687,8 @@ export default async function WorkDetailPage({ params }: { params: Promise<Param
   // Every image is described by what it shows (CMS alt text first), not by its position in the gallery.
   const altFor = (src: string) => renderAlt(project.title, src, cmsAlts);
   const cover = { src: project.coverImage, alt: altFor(project.coverImage) };
-  const liveMockups = getProjectArt(project.slug).mockups ?? [];
+  // The first mockup already opens the page, so the gallery starts from the second.
+  const liveMockups = (getProjectArt(project.slug).mockups ?? []).slice(1);
   const galleryImages = [
     ...liveMockups.map((src) => ({ src, alt: altFor(src) })),
     cover,
@@ -736,7 +737,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<Param
             summary={project.subtitle}
             facts={getProjectFacts(project)}
             image={hero}
-            imageAlt={hero === cover.src ? cover.alt : galleryImages.find((image) => image.src === hero)?.alt ?? cover.alt}
+            imageAlt={altFor(hero)}
             art={art}
             liveUrl={project.liveUrl}
             analyticsSlug={resolveProjectSlugFromPathSlug(project.slug)}
