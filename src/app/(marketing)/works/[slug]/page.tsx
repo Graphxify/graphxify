@@ -550,7 +550,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     ogTitle: cmsWork.og_title,
     ogDescription: cmsWork.og_description,
     ogImage: cmsWork.og_image,
-    ogImageAlt: cmsWork.og_image_alt || `${project.title}${project.industry ? ` — ${project.industry} project` : " project"} by Graphxify`,
+    ogImageAlt: cmsWork.og_image_alt || `${project.title}${project.industry ? `, ${project.industry} project` : " project"} by Graphxify`,
     twitterTitle: cmsWork.twitter_title,
     twitterDescription: cmsWork.twitter_description,
     twitterImage: cmsWork.twitter_image,

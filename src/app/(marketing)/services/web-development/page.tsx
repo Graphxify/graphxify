@@ -14,7 +14,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/services/web-development",
   ogTitle: "Custom Next.js Web Development | Graphxify",
   ogDescription: "Custom Next.js websites engineered to a Lighthouse 90+ performance target, with a technically sound SEO foundation and full code ownership.",
-  ogImageAlt: "Web development with Next.js — high-performance websites by Graphxify"
+  ogImageAlt: "Web development with Next.js: high-performance websites by Graphxify"
 });
 
 const relatedProjects: RelatedProject[] = [

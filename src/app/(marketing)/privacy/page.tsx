@@ -6,11 +6,11 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Privacy Policy: How We Handle Your Data",
-  description: "How Graphxify collects, handles, and protects your personal data — written plainly so you know exactly what happens with your information.",
+  description: "How Graphxify collects, handles, and protects your personal data, written plainly so you know exactly what happens with your information.",
   path: "/privacy",
   ogTitle: "Privacy Policy | Graphxify",
-  ogDescription: "How Graphxify collects, handles, and protects your data — written plainly so you actually know what's going on.",
-  ogImageAlt: "Graphxify privacy policy — data handling and protection",
+  ogDescription: "How Graphxify collects, handles, and protects your data, written plainly so you actually know what's going on.",
+  ogImageAlt: "Graphxify privacy policy: data handling and protection",
   twitterCard: "summary"
 });
 

@@ -14,9 +14,9 @@ export const metadata: Metadata = buildMetadata({
   title: "About Our Web Design & Development Studio",
   description: "Graphxify is a web design and development studio serving the Greater Toronto Area and clients worldwide, building brand systems, websites and CMS setups.",
   path: "/about",
-  ogTitle: "About Graphxify — Design & Development Studio",
-  ogDescription: "Built by a designer who codes. Structured brand systems and custom websites for modern businesses — no templates, no shortcuts.",
-  ogImageAlt: "Graphxify studio — precision-built brand systems and web design for modern businesses"
+  ogTitle: "About Graphxify: Design & Development Studio",
+  ogDescription: "Built by a designer who codes. Structured brand systems and custom websites for modern businesses: no templates, no shortcuts.",
+  ogImageAlt: "Graphxify studio: precision-built brand systems and web design for modern businesses"
 });
 
 type WorkCard = {

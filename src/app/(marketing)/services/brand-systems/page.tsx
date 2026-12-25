@@ -14,7 +14,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/services/brand-systems",
   ogTitle: "Brand Systems & Identity Design | Graphxify",
   ogDescription: "Logo, colour, typography and messaging built as one system that stays consistent across every touchpoint. Delivered in two to three weeks.",
-  ogImageAlt: "Brand identity and visual systems by Graphxify — logo, colour, and typography design"
+  ogImageAlt: "Brand identity and visual systems by Graphxify: logo, colour, and typography design"
 });
 
 const relatedProjects: RelatedProject[] = [
