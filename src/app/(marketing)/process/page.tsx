@@ -25,15 +25,15 @@ const stageVisuals = [
 ] as const;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Our Process — How a Project Actually Runs",
+  title: "Our Process: How a Project Actually Runs",
   description:
     "The four stages of a Graphxify project: Discover, Structure, Design, Build & Ship. What happens at each, what you get, and how long it takes.",
   path: "/process",
   ogEyebrow: "Process",
-  ogTitle: "How We Work — The Graphxify Process",
+  ogTitle: "How We Work: The Graphxify Process",
   ogDescription:
     "Discover, Structure, Design, Build & Ship. Four stages, clear deliverables at each one, and an honest account of what makes projects run late.",
-  ogImageAlt: "The Graphxify process — discover, structure, design, build and ship"
+  ogImageAlt: "The Graphxify process: discover, structure, design, build and ship"
 });
 
 /**

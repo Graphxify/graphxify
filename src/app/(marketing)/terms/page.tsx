@@ -9,7 +9,7 @@ export const metadata: Metadata = buildMetadata({
   description: "The terms that govern how Graphxify works with clients, covering project agreements, IP ownership, payment, and everything in between.",
   path: "/terms",
   ogTitle: "Terms & Conditions | Graphxify",
-  ogDescription: "The terms that govern how Graphxify works with clients — covering project agreements, IP ownership, payment, and everything in between.",
+  ogDescription: "The terms that govern how Graphxify works with clients, covering project agreements, IP ownership, payment, and everything in between.",
   ogImageAlt: "Graphxify terms and conditions",
   twitterCard: "summary"
 });

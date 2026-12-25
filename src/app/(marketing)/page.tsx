@@ -11,7 +11,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/",
   ogTitle: "Brands and Websites Built for Modern Businesses | Graphxify",
   ogDescription: "An independent design studio helping small businesses and founders launch with a brand and website that looks credible, loads fast, and converts.",
-  ogImageAlt: "Graphxify design studio — brand identity and web design for modern businesses"
+  ogImageAlt: "Graphxify design studio: brand identity and web design for modern businesses"
 });
 import { getMarqueeItems, type MarqueeItem } from "@/db/queries/marquee";
 import { getTestimonialMetrics } from "@/db/queries/testimonial-metrics";

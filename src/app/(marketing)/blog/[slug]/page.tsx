@@ -424,7 +424,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     ogTitle: post.ogTitle,
     ogDescription: post.ogDescription,
     ogImage: post.ogImage,
-    ogImageAlt: post.ogImageAlt || `${post.title} — ${post.category} article by Graphxify`,
+    ogImageAlt: post.ogImageAlt || `${post.category} article by Graphxify: ${post.title}`,
     twitterTitle: post.twitterTitle,
     twitterDescription: post.twitterDescription,
     twitterImage: post.twitterImage,

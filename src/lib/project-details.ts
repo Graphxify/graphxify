@@ -90,7 +90,7 @@ const fallbackProjects: ProjectDetail[] = [
       "Maven is a minimalist fashion label built around bold typography, controlled colour, and a strong editorial perspective. Graphxify was responsible for crafting the full brand identity and visual system, establishing a foundation that extends across garments, packaging, and digital touchpoints with consistency and intent.",
     excerpt: "A premium brand identity system built for a minimalist fashion label.",
     content:
-      "The identity system was designed to work across apparel, packaging, digital media, and marketing materials — built on typographic control, restrained colour, and a confident visual language.",
+      "The identity system was designed to work across apparel, packaging, digital media, and marketing materials, built on typographic control, restrained colour, and a confident visual language.",
     coverImage: "/assets/work-2.svg",
     images: [],
     scope: [
@@ -125,7 +125,7 @@ const fallbackProjects: ProjectDetail[] = [
       { label: "Timeline", value: "3–4 Weeks" }
     ],
     proof: {
-      problem: "The primary challenge was balancing credibility with usability — avoiding overly complex layouts while maintaining a strong professional presence that builds patient trust.",
+      problem: "The primary challenge was balancing credibility with usability, avoiding overly complex layouts while maintaining a strong professional presence that builds patient trust.",
       approach: "We focused on hierarchy and clarity, ensuring users can quickly understand the services available and navigate without confusion, supported by a clean and authoritative visual language.",
       solution: "Graphxify delivered a responsive website with a service-driven layout, clear content structure, and an optimized user experience that communicates competence at every touchpoint.",
       outcome: "The clinic now has a digital presence that strengthens trust and improves patient engagement, presenting as a credible and approachable medical provider."
