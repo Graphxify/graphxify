@@ -6,7 +6,7 @@ import { requireAuth } from "@/lib/auth/requireRole";
 import { ProfilePageContent } from "@/app/dashboard/profile/profile-page-content";
 
 export const metadata: Metadata = {
-  title: "Profile — Graphxify CMS"
+  title: "Profile | Graphxify CMS"
 };
 
 export default async function DashboardProfilePage() {

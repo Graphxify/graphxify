@@ -12,8 +12,8 @@ export const metadata: Metadata = buildMetadata({
   description: "Practical guides on web design, development, branding and local SEO for business owners and founders, written by the team at Graphxify.",
   path: "/blog",
   ogTitle: "Web Design & Branding Insights | Graphxify Blog",
-  ogDescription: "Practical guides on web design, branding, and digital strategy for business owners and founders — written by the team at Graphxify.",
-  ogImageAlt: "Graphxify blog — web design and branding insights for modern businesses",
+  ogDescription: "Practical guides on web design, branding, and digital strategy for business owners and founders, written by the team at Graphxify.",
+  ogImageAlt: "Graphxify blog: web design and branding insights for modern businesses",
   rss: true
 });
 

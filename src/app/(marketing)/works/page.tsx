@@ -24,11 +24,11 @@ import { breadcrumbListJsonLd, buildMetadata, canonicalUrl, worksCollectionJsonL
 export const metadata: Metadata = buildMetadata({
   title: "Web Design & Branding Portfolio",
   description:
-    "Explore Graphxify's portfolio of web design, branding, and development work — real brand identities and high-performance sites for businesses worldwide.",
+    "Explore Graphxify's portfolio of web design, branding, and development work: real brand identities and high-performance sites for businesses worldwide.",
   path: "/works",
-  ogTitle: "Portfolio — Real Projects by Graphxify",
+  ogTitle: "Portfolio: Real Projects by Graphxify",
   ogDescription: "Brand identities, custom websites, and digital platforms for businesses worldwide. Every project is built for performance, clarity, and long-term impact.",
-  ogImageAlt: "Graphxify portfolio — web design and branding case studies for modern businesses"
+  ogImageAlt: "Graphxify portfolio: web design and branding case studies for modern businesses"
 });
 
 type WorkCard = {

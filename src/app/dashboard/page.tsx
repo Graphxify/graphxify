@@ -116,7 +116,7 @@ export default async function DashboardHomePage() {
           <RevealItem>
             <div className="flex items-center gap-3 rounded-full bg-white px-5 py-4">
               <span className="h-2 w-2 rounded-full bg-green" />
-              <p className="text-sm font-semibold text-fg">All clear — nothing needs your attention right now.</p>
+              <p className="text-sm font-semibold text-fg">All clear, nothing needs your attention right now.</p>
             </div>
           </RevealItem>
         )}

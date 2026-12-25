@@ -10,7 +10,7 @@ import { requirePermission } from "@/lib/auth/requireRole";
 /** Extract the human-readable service label stored inside the message field. */
 function extractService(message: string): string {
   const match = message.match(/^Services:\s*(.+)$/m);
-  return match?.[1]?.trim() ?? "—";
+  return match?.[1]?.trim() ?? "-";
 }
 
 type KnownStatus = "new" | "contacted" | "converted" | "lost" | "archived";

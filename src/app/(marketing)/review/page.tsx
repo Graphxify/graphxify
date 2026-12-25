@@ -9,9 +9,9 @@ export const metadata: Metadata = {
     description:
       "Share your experience working with Graphxify. Your testimonial helps us grow and improve.",
     path: "/review",
-    ogTitle: "Leave a Review — Share Your Graphxify Experience",
+    ogTitle: "Leave a Review: Share Your Graphxify Experience",
     ogDescription: "Worked with Graphxify? Share your experience and help other businesses discover what's possible with great design.",
-    ogImageAlt: "Leave a review for Graphxify — web design and branding studio",
+    ogImageAlt: "Leave a review for Graphxify, web design and branding studio",
     twitterCard: "summary"
   }),
   // Utility page: a bare form with no standalone search value, and it is

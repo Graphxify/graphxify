@@ -11,8 +11,8 @@ export const metadata: Metadata = buildMetadata({
   description: "Web design, branding, web development, and CMS services for businesses worldwide. Structured, high-performance digital work from Graphxify.",
   path: "/services",
   ogTitle: "Web Design, Branding & Development Services | Graphxify",
-  ogDescription: "Brand identity, web design, custom development, and CMS architecture — four focused services built for modern businesses ready to grow.",
-  ogImageAlt: "Graphxify services — brand systems, web design, web development, and CMS architecture"
+  ogDescription: "Brand identity, web design, custom development, and CMS architecture: four focused services built for modern businesses ready to grow.",
+  ogImageAlt: "Graphxify services: brand systems, web design, web development, and CMS architecture"
 });
 
 export default async function ServicesPage() {

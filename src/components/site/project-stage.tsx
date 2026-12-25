@@ -15,7 +15,7 @@ export type StageProject = { slug: string; href: string; title: string; industry
 export function ProjectStage({ project, flip = false, priority = false, fit = false, headingLevel: Heading = "h3" }: { project: StageProject; flip?: boolean; priority?: boolean; fit?: boolean; headingLevel?: "h2" | "h3" }): JSX.Element {
   const { art, hero, supports } = resolveProjectRenders(project.slug, project.images);
   const light = art.tone === "light";
-  const img = (src: string, sizes: string, eager = false) => (
+  const img = (src: string, sizes: string, eager = false, className?: string) => (
     <Image
       src={src}
       alt={renderAlt(project.title, src)}
@@ -23,22 +23,33 @@ export function ProjectStage({ project, flip = false, priority = false, fit = fa
       priority={eager}
       sizes={sizes}
       unoptimized={shouldBypassNextImageOptimization(src)}
-      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+      className={cn("object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]", className)}
     />
   );
 
   return (
     <Link
       href={project.href}
-      className={cn("group block overflow-hidden rounded-[2rem] p-5 transition-shadow duration-300 hover:shadow-lift md:rounded-[2.5rem] md:p-8 lg:p-10", fit && "flex h-[calc(100svh-14rem)] max-h-[48rem] min-h-[26rem] flex-col")}
+      className={cn("group block overflow-hidden rounded-[2rem] p-5 transition-shadow duration-300 hover:shadow-lift md:rounded-[2.5rem] md:p-8 lg:p-10", fit && "flex h-[calc(100svh-14rem)] max-h-[48rem] min-h-[26rem] flex-col md:max-h-[min(48rem,66vw)]")}
       style={{ backgroundColor: art.stage }}
     >
-      <div className={cn("grid gap-4 md:grid-cols-12 md:gap-5", flip && "md:[direction:rtl]", fit && "min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto] md:grid-rows-1")}>
+      <div className={cn("grid gap-4 md:grid-cols-12 md:gap-5", flip && "md:[direction:rtl]", fit && "min-h-0 flex-1 grid-rows-[minmax(0,62vw)_minmax(0,1fr)] [container-type:size] md:grid-rows-1")}>
         <div className={cn("relative overflow-hidden rounded-[1.25rem] md:col-span-8 md:[direction:ltr]", fit ? "h-full min-h-0" : "aspect-[4/3] md:aspect-[16/11]")}>{img(hero, "(max-width: 767px) 100vw, 60vw", priority)}</div>
-        <div className="grid grid-cols-2 gap-4 md:col-span-4 md:grid-cols-1 md:gap-5 md:[direction:ltr]">
-          {supports.slice(0, 2).map((src) => (
-            <div key={src} className={cn("relative overflow-hidden rounded-[1.25rem] md:aspect-auto md:h-full", fit ? "aspect-[4/3]" : "aspect-square")}>
-              {img(src, "(max-width: 767px) 50vw, 25vw")}
+        {/* Website mockups are unreadable as two small tiles, so phones get one close-up of the features instead.
+            In a fitted card the lead picture gets its height first; the rest shows only when there is room. */}
+        <div className={cn("gap-4 md:col-span-4 md:grid md:grid-cols-1 md:gap-5 md:[direction:ltr]", fit ? "hidden min-h-0 [@container(min-height:19rem)]:grid" : "grid", !art.mockups && "grid-cols-2")}>
+          {supports.slice(0, 2).map((src, index) => (
+            <div
+              key={src}
+              className={cn(
+                "relative overflow-hidden rounded-[1.25rem] md:aspect-auto md:h-full",
+                fit ? "h-full" : art.mockups ? "aspect-[3/2]" : "aspect-square",
+                art.mockups && index > 0 && "hidden md:block"
+              )}
+            >
+              {art.mockups
+                ? img(src, "(max-width: 767px) 190vw, 25vw", false, "origin-top-left scale-[1.9] object-left-top group-hover:scale-[1.94] md:origin-center md:scale-100 md:object-center md:group-hover:scale-[1.04]")
+                : img(src, "(max-width: 767px) 50vw, 25vw")}
             </div>
           ))}
         </div>

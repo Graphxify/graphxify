@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/resources/website-growth-checklist",
   ogTitle: "Free Website Growth Checklist | Graphxify",
   ogDescription: "A practical, no-fluff checklist covering conversion, trust signals, SEO, and content fundamentals for service businesses.",
-  ogImageAlt: "Free website growth checklist by Graphxify — conversion, trust, and SEO fundamentals"
+  ogImageAlt: "Free website growth checklist by Graphxify: conversion, trust, and SEO fundamentals"
 });
 
 const CHECKLIST_SECTIONS = [
