@@ -197,17 +197,17 @@ export function leadAutoReplyTemplate(input: { name: string }) {
     <p style="margin:0 0 12px;font-size:13px;color:${MUTED_COLOR};line-height:1.6;">
       This is an automated confirmation that your message was received. If you'd like to add anything, just reply to this email and it'll reach our team directly.
     </p>
-    <p style="margin:0;font-size:15px;color:${TEXT_COLOR};line-height:1.65;">— The Graphxify Team</p>
+    <p style="margin:0;font-size:15px;color:${TEXT_COLOR};line-height:1.65;">The Graphxify Team</p>
   `;
 
   return {
-    subject: "We received your message — Graphxify",
+    subject: "We received your message | Graphxify",
     text:
       `Hi ${firstName},\n\n` +
       `Thanks for getting in touch with Graphxify. We've received your message, and a real person on our team is reviewing it now. We'll get back to you as soon as possible.\n\n` +
       `In the meantime, feel free to explore our recent work: https://www.graphxify.com/works\n\n` +
       `If you'd like to add anything, just reply to this email and it'll reach our team directly.\n\n` +
-      `— The Graphxify Team`,
+      `The Graphxify Team`,
     html: baseLayout("Thanks for reaching out", body)
   };
 }
@@ -330,7 +330,7 @@ export function passwordResetTemplate(input: {
   `;
 
   return {
-    subject: `Password reset requested — Graphxify CMS`,
+    subject: `Password reset requested | Graphxify CMS`,
     text: `A password reset was requested for ${input.recipientEmail}. Check your inbox for the reset link.`,
     html: baseLayout("Password Reset", body)
   };
@@ -424,7 +424,7 @@ export function testEmailTemplate() {
   `;
 
   return {
-    subject: `✅ SMTP Test — Graphxify`,
+    subject: `✅ SMTP Test | Graphxify`,
     text: `SMTP test email sent successfully at ${now}. Your Hostinger SMTP connection is working.`,
     html: baseLayout("SMTP Test", body)
   };

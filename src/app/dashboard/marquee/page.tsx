@@ -32,7 +32,7 @@ export default async function DashboardMarqueePage() {
         <RevealItem>
           <div className="section-shell border-border/18 bg-card/72 p-4 md:p-6">
             <p className="mb-4 text-xs uppercase tracking-[0.18em] text-fg/44">
-              Current items — {items.length}
+              Current items: {items.length}
             </p>
 
             {items.length === 0 ? (

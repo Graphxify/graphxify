@@ -362,7 +362,7 @@ function SecurityTab({ settings }: { settings: Record<string, Record<string, unk
               <span className="text-xs text-fg/48">attempts / minute</span>
             </div>
           </FieldRow>
-          <ToggleRow name="enable_2fa" label="Enable Two-Factor Authentication" description="Coming soon — this toggle is reserved for future 2FA support" defaultChecked={Boolean(sec.enable_2fa)} />
+          <ToggleRow name="enable_2fa" label="Enable Two-Factor Authentication" description="Coming soon. This toggle is reserved for future 2FA support" defaultChecked={Boolean(sec.enable_2fa)} />
           <div className="flex items-center gap-3 pt-2">
             <SaveButton pending={pending} />
             {msg && <span className="text-xs text-[#137a3a]">{msg}</span>}
