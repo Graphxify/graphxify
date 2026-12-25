@@ -135,11 +135,11 @@ const comparison = {
   graphxify: ["Structured brand systems", "Scalable website architecture", "Clean CMS structure", "Fast, modern performance", "Built for long-term growth"]
 } as const;
 
-// Hero composition: 3D sets of live client sites (.design-qa/mockups), centre one largest.
+// Hero composition: live client sites (.design-qa/mockups), centre one largest.
 const heroArt = [
-  { src: "/images/projects/hero-left-v3.webp", place: "left", alt: "The Pharmacy On King mobile website as the label on a giant medicine bottle" },
-  { src: "/images/projects/hero-center-v3.webp", place: "center", alt: "The FlyUp Line website as a banner towed across an orange sky by a small plane" },
-  { src: "/images/projects/hero-right-v3.webp", place: "right", alt: "The B.O.S.S. Medical Clinic mobile website as a door opening onto light" }
+  { src: "/images/projects/hero-left-v4.webp", place: "left", alt: "The Pharmacy On King website on a phone" },
+  { src: "/images/projects/hero-center-v4.webp", place: "center", alt: "The FlyUp Line website on desktop and phone" },
+  { src: "/images/projects/hero-right-v4.webp", place: "right", alt: "The B.O.S.S. Medical Clinic website on a phone" }
 ] as const;
 
 export function HomeSections({

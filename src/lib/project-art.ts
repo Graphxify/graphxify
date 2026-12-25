@@ -19,20 +19,20 @@ export type ProjectArt = {
   /** One-line art-direction note, used as the stage caption for screen readers. */
   style: string;
   /**
-   * 3D renders of the client's LIVE site as objects from the client's own world
-   * (.design-qa/mockups). The first leads the stage, the card and the case study.
+   * The client's LIVE site (.design-qa/mockups): [the page in a browser, its features
+   * up close, whole pages side by side]. The first leads the stage, card and case study.
    */
   mockups?: [string, string, string];
 };
 
-const mockups = (slug: string, ...objects: [string, string, string]): [string, string, string] => objects.map((object) => `/images/projects/${slug}-${object}.webp`) as [string, string, string];
+const mockups = (slug: string): [string, string, string] => [`/images/projects/${slug}-site.webp`, `/images/projects/${slug}-features.webp`, `/images/projects/${slug}-layout.webp`];
 
 const ART: Record<string, ProjectArt> = {
   maven: { stage: "#161616", tone: "light", hero: 2, supports: [1, 4], style: "Editorial monochrome brand identity" },
-  "flyup-line": { stage: "#FF6200", tone: "dark", hero: 6, supports: [3, 4], style: "Travel brand with website and app touchpoints", mockups: mockups("flyup-line", "banner", "tag", "shade") },
-  "pharmacy-on-king": { stage: "#8E1016", tone: "light", hero: 5, supports: [6, 3], style: "Community pharmacy website and print identity", mockups: mockups("pharmacy-on-king", "bottle", "bag", "bandage") },
-  "boss-medical-clinic": { stage: "#06121F", tone: "light", hero: 1, supports: [4, 2], style: "Clinic website and signage with a calm blue glow", mockups: mockups("boss-medical-clinic", "door", "mat", "lantern") },
-  "king-medical-art-pharmacy": { stage: "#0C1B33", tone: "light", hero: 0, supports: [1, 5], style: "Pharmacy website across desktop and mobile", mockups: mockups("king-medical-art-pharmacy", "leaflet", "box", "house") },
+  "flyup-line": { stage: "#FF6200", tone: "dark", hero: 6, supports: [3, 4], style: "Travel brand with website and app touchpoints", mockups: mockups("flyup-line") },
+  "pharmacy-on-king": { stage: "#8E1016", tone: "light", hero: 5, supports: [6, 3], style: "Community pharmacy website and print identity", mockups: mockups("pharmacy-on-king") },
+  "boss-medical-clinic": { stage: "#06121F", tone: "light", hero: 1, supports: [4, 2], style: "Clinic website and signage with a calm blue glow", mockups: mockups("boss-medical-clinic") },
+  "king-medical-art-pharmacy": { stage: "#0C1B33", tone: "light", hero: 0, supports: [1, 5], style: "Pharmacy website across desktop and mobile", mockups: mockups("king-medical-art-pharmacy") },
   "luka-hair-salon": { stage: "#2A211B", tone: "light", hero: 5, supports: [3, 2], style: "Luxury salon identity in black and walnut" }
 };
 
@@ -43,18 +43,18 @@ const ART: Record<string, ProjectArt> = {
  */
 const RENDER_ALTS: Record<string, string> = {
   // Live-site mockups (.design-qa/mockups)
-  "flyup-line-banner": "The FlyUp Line website as a banner towed across an orange sky by a small plane",
-  "flyup-line-tag": "The FlyUp Line mobile website as a luggage tag",
-  "flyup-line-shade": "The FlyUp Line mobile website on the pull-down shade of an aeroplane window",
-  "pharmacy-on-king-bottle": "The Pharmacy On King mobile website as the label on a giant medicine bottle",
-  "pharmacy-on-king-bag": "The Pharmacy On King prescriptions page on a white paper pharmacy bag",
-  "pharmacy-on-king-bandage": "The Pharmacy On King website across the pad of an adhesive bandage",
-  "boss-medical-clinic-door": "The B.O.S.S. Medical Clinic mobile website as a door opening onto light",
-  "boss-medical-clinic-mat": "The B.O.S.S. Medical Clinic website as a welcome mat in front of a lit doorway",
-  "boss-medical-clinic-lantern": "The B.O.S.S. Medical Clinic mobile website glowing on the sides of a lantern",
-  "king-medical-art-pharmacy-leaflet": "Four sections of the King Medical Arts Pharmacy mobile website as a fold-out medicine leaflet",
-  "king-medical-art-pharmacy-box": "The King Medical Arts Pharmacy website on the front of a medicine box with a blister pack sliding out",
-  "king-medical-art-pharmacy-house": "The King Medical Arts Pharmacy website on the wall of a small house with a blue roof",
+  "flyup-line-site": "The FlyUp Line website on desktop and phone",
+  "flyup-line-features": "Parts of the FlyUp Line website: the quote request form, example flight options and the booking steps",
+  "flyup-line-layout": "Full pages of the FlyUp Line website side by side: the home, quote request and about pages",
+  "pharmacy-on-king-site": "The Pharmacy On King website on desktop and phone",
+  "pharmacy-on-king-features": "Parts of the Pharmacy On King website: the prescription refill form, prescription services and service cards",
+  "pharmacy-on-king-layout": "Full pages of the Pharmacy On King website side by side: the home, refill and vaccines pages",
+  "boss-medical-clinic-site": "The B.O.S.S. Medical Clinic website on desktop and phone",
+  "boss-medical-clinic-features": "Parts of the B.O.S.S. Medical Clinic website: the appointment form, care information and clinic locations",
+  "boss-medical-clinic-layout": "Full pages of the B.O.S.S. Medical Clinic website side by side: the home, services and contact pages",
+  "king-medical-art-pharmacy-site": "The King Medical Arts Pharmacy website on desktop and phone",
+  "king-medical-art-pharmacy-features": "Parts of the King Medical Arts Pharmacy website: service cards, the contact form and the prescription transfer options",
+  "king-medical-art-pharmacy-layout": "Full pages of the King Medical Arts Pharmacy website side by side: the home, contact and compliance packaging pages",
   // Maven
   "1774297079680-7go9su7efzm": "Black Maven business cards with a layered wordmark",
   "1773703889310-r8hw03ykx2": "Black and white Maven clothing tags",

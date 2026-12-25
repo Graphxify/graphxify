@@ -70,30 +70,29 @@ Better still, and preferred: **a real photo of you at work** in the same light, 
 
 ## 3. Project mockups from the real sites
 
-### Done: each live site as an object (already on the site)
+### Done: website-first mockups (already on the site)
 
-No laptops or phones. Each live client site is captured (desktop 1440 px at 2x, phone 390 px at 3x) and printed, untouched, on an object from the client's own world. One object per picture, empty space around it. Files are in `public/images/projects/`.
+The website is the subject, because that is what Graphxify sells. Every screen is an untouched capture of the live client site; only the browser bar, the phone frame and the background colour are added. Files are in `public/images/projects/`, three per project:
 
-| Project | Live site | Objects | Home hero |
+- `-site`: the real page in a browser window with its phone version. Leads the stage, the card and the case study.
+- `-features`: real parts of the site (forms, cards, steps), large enough to read.
+- `-layout`: whole pages side by side.
+
+| Project | Live site | Features shown | Home hero |
 |---|---|---|---|
-| FlyUp Line | flyupline.com | Aerial `banner`, luggage `tag`, window `shade` | `hero-center-v3` |
-| Pharmacy On King | pharmacyonking.ca | Medicine `bottle`, paper `bag`, `bandage` | `hero-left-v3` |
-| B.O.S.S. Medical Clinic | bossmedclinic.com | Open `door`, welcome `mat`, `lantern`. No loose pills: this is an addiction clinic | `hero-right-v3` |
-| King Medical Arts Pharmacy | kingmedicalartspharmacy.ca | Fold-out `leaflet`, medicine `box`, small `house` | |
+| FlyUp Line | flyupline.com | Quote form, flight options, booking steps | `hero-center-v4` |
+| Pharmacy On King | pharmacyonking.ca | Refill form, prescription and service cards | `hero-left-v4` |
+| B.O.S.S. Medical Clinic | bossmedclinic.com | Appointment form, care information, locations. No pill pictures up front: this is an addiction clinic | `hero-right-v4` |
+| King Medical Arts Pharmacy | kingmedicalartspharmacy.ca | Service cards, contact form, prescription transfer | |
 
-These are illustrations of the websites, not packaging or signage Graphxify made, so the image descriptions always say it is the website. The first object leads the stage, the card and the case study: keep it inside the centre, because it is cropped to 4:3, 16:11 and 16:9.
-
-Rebuild when a client site changes (Mac with Google Chrome; about 20 minutes on an M2 Pro):
+Rebuild when a client site changes (needs Google Chrome; a few minutes):
 
 ```bash
-(cd .design-qa/mockups && npm i)
-node .design-qa/mockups/capture.mjs /tmp/shots
-node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.875 110 flyup-line-banner     # and the other lead objects
-node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.75 110 flyup-line-tag flyup-line-shade
-node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.8 110 flyup-line-banner:4x3   # hero-center
-node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.6 110 boss-medical-clinic-door:3x4 # hero-right; hero-left is cropped from the 0.875 bottle
-python3 .design-qa/mockups/finish.py /tmp/raw /tmp/webp flyup-line-banner              # denoise, WebP; needs opencv-python and pillow
+node .design-qa/mockups/capture.mjs /tmp/captures            # add fly, pok, boss or king for one client
+node .design-qa/mockups/build.mjs /tmp/captures /tmp/mockups # look at every picture before copying it over
 ```
+
+If a client page changes length, update its crops in `.design-qa/mockups/scenes.mjs`. Give replaced pictures a new file name, or browsers keep showing the old one.
 
 ### Optional upgrade: photoreal scenes with Codex
 
