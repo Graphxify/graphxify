@@ -33,7 +33,7 @@ const shoot = async (...args) => {
 const png = (file, dataUrl) => fs.writeFileSync(file, Buffer.from(dataUrl.split(",")[1], "base64"));
 
 // Compiles shaders at a tiny size; without it the first real render loses the GPU context.
-await shoot("king-medical-art-pharmacy-detail", "3x2", 96, 64, 2);
+await shoot("boss-medical-clinic-phone", "3x2", 96, 64, 2);
 for (const job of jobs) {
   const [name, view = "3x2"] = job.split(":");
   const [w, h] = size[view].map((x) => Math.round(x * scale));

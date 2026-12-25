@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 src, out, names = sys.argv[1], sys.argv[2], sys.argv[3:]; os.makedirs(out, exist_ok=True)
 def one(n):
     im = cv2.imread(f"{src}/{n}.png"); m = cv2.imread(f"{src}/mask/{n}.png", 0)
+    if im.std() < 8 or not m.any(): raise SystemExit(f"{n}: blank render, the GPU dropped it; run render.mjs for it again")
     dn = cv2.fastNlMeansDenoisingColored(im, None, 9, 9, 7, 21)
     a = cv2.GaussianBlur(cv2.dilate(m, np.ones((3,3))), (0,0), 1.0)[..., None] / 255.0
     r = im * a + dn * (1 - a) + np.random.default_rng(1).normal(0, .9, im.shape[:2])[..., None] * (1 - a)  # fine grain stops gradient banding

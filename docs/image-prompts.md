@@ -72,27 +72,27 @@ Better still, and preferred: **a real photo of you at work** in the same light, 
 
 ### Done: 3D sets built around the live sites (already on the site)
 
-Each live client site is captured (desktop 1440 px at 2x, phone 390 px at 3x) and placed on devices inside a path-traced 3D set. The set idea comes from the client's own business; the screens are the untouched captures. Files are in `public/images/projects/`, three per project plus three for the home hero.
+Each live client site is captured (desktop 1440 px at 2x, phone 390 px at 3x) and placed on devices inside a path-traced 3D set. The set idea comes from the client's own business; the screens are the untouched captures. Keep every picture to one device and one idea, with empty space around it. Files are in `public/images/projects/`, three per project plus three for the home hero.
 
 | Project | Live site | Set | Files |
 |---|---|---|---|
-| FlyUp Line | flyupline.com | Aeroplane cabin wall with windows, flight path and a toy plane | `flyup-line-{devices,phones,detail}.webp`, `hero-center.webp` |
-| Pharmacy On King | pharmacyonking.ca | The medical cross, as a plinth and as a lit sign | `pharmacy-on-king-{devices,phones,detail}.webp`, `hero-left.webp` |
-| B.O.S.S. Medical Clinic | bossmedclinic.com | The three-bar asterisk from their site and a calm blue ring. No loose pills: this is an addiction clinic | `boss-medical-clinic-{devices,phones,detail}.webp`, `hero-right.webp` |
-| King Medical Arts Pharmacy | kingmedicalartspharmacy.ca | A blister tray, after their compliance packaging service | `king-medical-art-pharmacy-{devices,phones,detail}.webp` |
+| FlyUp Line | flyupline.com | One aeroplane window; an aeroplane's shadow in the close-up | `flyup-line-{laptop,phone,closeup}.webp`, `hero-center-v2.webp` |
+| Pharmacy On King | pharmacyonking.ca | One white medical cross; the phone forms its upright in the second picture | `pharmacy-on-king-{laptop,phone,closeup}.webp`, `hero-left-v2.webp` |
+| B.O.S.S. Medical Clinic | bossmedclinic.com | One calm blue ring; the three-bar asterisk from their site in the close-up. No loose pills: this is an addiction clinic | `boss-medical-clinic-{laptop,phone,closeup}.webp`, `hero-right-v2.webp` |
+| King Medical Arts Pharmacy | kingmedicalartspharmacy.ca | One giant tablet or capsule; a blister pack in the close-up, after their compliance packaging service | `king-medical-art-pharmacy-{laptop,phone,closeup}.webp` |
 
-`devices` leads the stage, the card and the case study, so keep the devices inside its centre: it is cropped to 4:3, 16:11 and 16:9.
+`laptop` leads the stage, the card and the case study, so keep the laptop inside its centre: it is cropped to 4:3, 16:11 and 16:9.
 
 Rebuild when a client site changes (Mac with Google Chrome; about 30 minutes on an M2 Pro):
 
 ```bash
 (cd .design-qa/mockups && npm i)
 node .design-qa/mockups/capture.mjs /tmp/shots
-node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.875 150 flyup-line-devices   # and the other *-devices
-node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.75 150 flyup-line-phones flyup-line-detail
-node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.8 150 flyup-line-devices:4x3 # hero-center
-node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.6 160 hero-left:3x4 hero-right:3x4
-python3 .design-qa/mockups/finish.py /tmp/raw /tmp/webp flyup-line-devices            # denoise, WebP; needs opencv-python and pillow
+node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.875 130 flyup-line-laptop   # and the other *-laptop
+node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.75 130 flyup-line-phone flyup-line-closeup
+node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.8 130 flyup-line-laptop:4x3 # hero-center
+node .design-qa/mockups/render.mjs /tmp/shots /tmp/raw 0.6 130 pharmacy-on-king-phone:3x4 boss-medical-clinic-phone:3x4 # hero-left, hero-right
+python3 .design-qa/mockups/finish.py /tmp/raw /tmp/webp flyup-line-laptop            # denoise, WebP; needs opencv-python and pillow
 ```
 
 ### Optional upgrade: photoreal scenes with Codex

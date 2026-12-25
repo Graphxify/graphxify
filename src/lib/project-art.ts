@@ -20,12 +20,12 @@ export type ProjectArt = {
   style: string;
   /**
    * 3D-rendered sets showing screenshots of the client's LIVE site
-   * (.design-qa/mockups): [laptop + phone, three phones, close-up].
+   * (.design-qa/mockups): [laptop, phone, close-up].
    */
   mockups?: [string, string, string];
 };
 
-const mockups = (slug: string): [string, string, string] => [`/images/projects/${slug}-devices.webp`, `/images/projects/${slug}-phones.webp`, `/images/projects/${slug}-detail.webp`];
+const mockups = (slug: string): [string, string, string] => [`/images/projects/${slug}-laptop.webp`, `/images/projects/${slug}-phone.webp`, `/images/projects/${slug}-closeup.webp`];
 
 const ART: Record<string, ProjectArt> = {
   maven: { stage: "#161616", tone: "light", hero: 2, supports: [1, 4], style: "Editorial monochrome brand identity" },
@@ -43,18 +43,18 @@ const ART: Record<string, ProjectArt> = {
  */
 const RENDER_ALTS: Record<string, string> = {
   // Live-site mockups (.design-qa/mockups)
-  "flyup-line-devices": "The FlyUp Line website on a laptop and phone in front of aeroplane windows, with a toy plane flying past",
-  "flyup-line-phones": "The FlyUp Line website on three phones, each floating in an aeroplane window",
-  "flyup-line-detail": "The FlyUp Line website's flight options on a phone lying on an orange runway as a toy plane takes off",
-  "pharmacy-on-king-devices": "The Pharmacy On King website on a laptop and phone, standing on a red and white medical cross",
-  "pharmacy-on-king-phones": "The Pharmacy On King website on three phones in front of a glowing pharmacy cross",
-  "pharmacy-on-king-detail": "The Pharmacy On King website's prescriptions section on a phone lying on a white medical cross beside capsules",
-  "boss-medical-clinic-devices": "The B.O.S.S. Medical Clinic website on a laptop and phone in front of a glowing blue ring",
-  "boss-medical-clinic-phones": "The B.O.S.S. Medical Clinic website on three phones in front of a glowing blue ring",
-  "boss-medical-clinic-detail": "The B.O.S.S. Medical Clinic website's about section on a phone lying on the clinic's asterisk shape",
-  "king-medical-art-pharmacy-devices": "The King Medical Arts Pharmacy website on a tablet and phone, packed into a navy blister tray with pills and capsules",
-  "king-medical-art-pharmacy-phones": "The King Medical Arts Pharmacy website on three phones packed into a navy blister tray",
-  "king-medical-art-pharmacy-detail": "The King Medical Arts Pharmacy website's compliance packaging section on a phone set in a blister tray",
+  "flyup-line-laptop": "The FlyUp Line website on a laptop in front of a large aeroplane window",
+  "flyup-line-phone": "The FlyUp Line website on a phone framed by an aeroplane window",
+  "flyup-line-closeup": "The FlyUp Line website's flight options on a phone, with the shadow of an aeroplane passing beneath it",
+  "pharmacy-on-king-laptop": "The Pharmacy On King website on a laptop standing on a white medical cross",
+  "pharmacy-on-king-phone": "The Pharmacy On King website on a phone that forms the upright of a white medical cross",
+  "pharmacy-on-king-closeup": "The Pharmacy On King website's prescriptions section on a phone lying on a white medical cross",
+  "boss-medical-clinic-laptop": "The B.O.S.S. Medical Clinic website on a laptop in front of a glowing blue ring",
+  "boss-medical-clinic-phone": "The B.O.S.S. Medical Clinic website on a phone inside a glowing blue ring",
+  "boss-medical-clinic-closeup": "The B.O.S.S. Medical Clinic website's about section on a phone lying on the clinic's asterisk shape",
+  "king-medical-art-pharmacy-laptop": "The King Medical Arts Pharmacy website on a laptop standing on a giant white tablet",
+  "king-medical-art-pharmacy-phone": "The King Medical Arts Pharmacy website on a phone beside a blue and white capsule of the same height",
+  "king-medical-art-pharmacy-closeup": "The King Medical Arts Pharmacy website's compliance packaging section on a phone set in a blister pack between two tablets",
   // Maven
   "1774297079680-7go9su7efzm": "Black Maven business cards with a layered wordmark",
   "1773703889310-r8hw03ykx2": "Black and white Maven clothing tags",

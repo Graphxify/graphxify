@@ -137,9 +137,9 @@ const comparison = {
 
 // Hero composition: 3D sets of live client sites (.design-qa/mockups), centre one largest.
 const heroArt = [
-  { src: "/images/projects/hero-left.webp", place: "left", alt: "The Pharmacy On King website on two phones in front of a glowing pharmacy cross" },
-  { src: "/images/projects/hero-center.webp", place: "center", alt: "The FlyUp Line website on a laptop and phone in front of aeroplane windows" },
-  { src: "/images/projects/hero-right.webp", place: "right", alt: "The B.O.S.S. Medical Clinic website on a phone in front of a glowing blue ring" }
+  { src: "/images/projects/hero-left-v2.webp", place: "left", alt: "The Pharmacy On King website on a phone that forms the upright of a white medical cross" },
+  { src: "/images/projects/hero-center-v2.webp", place: "center", alt: "The FlyUp Line website on a laptop in front of a large aeroplane window" },
+  { src: "/images/projects/hero-right-v2.webp", place: "right", alt: "The B.O.S.S. Medical Clinic website on a phone inside a glowing blue ring" }
 ] as const;
 
 export function HomeSections({
